@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getArt } from '../art';
+import { site } from '../site';
+const pieces = await getArt();
+---
+<Base>
+  <h1 class="sr-only">Work by {site.name}</h1>
+  <ul class="gallery">
+    {pieces.map(({ id, data }, i) => (
+      <li style={`--r:${data.image.width / data.image.height}`}>
+        <a href={`/art/${id}/`}>
+          <Image
+            src={data.image}
+            alt={data.alt}
+            widths={[400, 800, 1200]}
+            sizes="(max-width: 640px) 100vw, 50vw"
+            loading={i < 3 ? 'eager' : 'lazy'}
+          />
+          <span>{data.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

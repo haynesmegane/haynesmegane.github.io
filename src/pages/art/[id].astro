@@ -1,0 +1,47 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getArt } from '../../art';
+
+export async function getStaticPaths() {
+  const pieces = await getArt();
+  return pieces.map((piece, i) => ({
+    params: { id: piece.id },
+    props: { piece, prev: pieces[i - 1], next: pieces[i + 1] },
+  }));
+}
+const { piece, prev, next } = Astro.props;
+const { data } = piece;
+const { Content } = await render(piece);
+const social = await getImage({ src: data.image, width: 1200, format: 'jpg' });
+const facts = [data.medium, data.size, data.date.getUTCFullYear()].filter(Boolean);
+---
+<Base title={data.title} description={data.alt} image={social.src}>
+  <article class="piece">
+    <Image
+      src={data.image}
+      alt={data.alt}
+      widths={[600, 1200, 2000]}
+      sizes="100vw"
+      loading="eager"
+    />
+    <div class="caption">
+      <h1>{data.title}</h1>
+      <p class="facts">{facts.join(', ')}</p>
+      <Content />
+    </div>
+  </article>
+  <nav class="pager" aria-label="More work">
+    {prev ? <a rel="prev" href={`/art/${prev.id}/`}>← {prev.data.title}</a> : <span />}
+    {next && <a rel="next" href={`/art/${next.id}/`}>{next.data.title} →</a>}
+  </nav>
+</Base>
+<script>
+  // Left and right arrow keys move between pieces.
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const rel = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
+    if (rel) document.querySelector<HTMLAnchorElement>(`a[rel=${rel}]`)?.click();
+  });
+</script>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Keep full-resolution originals out of the public repo
+originals/
