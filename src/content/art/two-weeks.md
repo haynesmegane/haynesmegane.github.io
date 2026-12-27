@@ -1,6 +1,6 @@
 ---
 title: 2 Weeks
-image: ./2-WEEKS.jpg
+image: ./two-weeks.png
 alt: A visual description of the graphic.
 date: 2026-04-01
 ---
