@@ -2,9 +2,9 @@
 export const site = {
   name: 'Megan Haynes',
   description: 'Marketing and Social Media Content by Megan Haynes.',
-  about: 'DESCRIPTION OF YOUR STUFF.',
+  about: '',
   email: 'haynesmegane@gmail.com',
   links: [
-    { label: 'Instagram', url: 'https://www.instagram.com/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/megan-haynes3/' },
   ],
 };
